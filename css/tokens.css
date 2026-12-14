@@ -1,0 +1,93 @@
+/* DumLove — tokens de design. Fonte self-hosted para funcionar offline. */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../assets/fonts/fraunces-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122;
+}
+
+:root {
+  /* Cores — off-white, bege, rosa pastel, vinho suave, neutros */
+  --bg: #FAF5F1;
+  --bg-tint: #F6EDE6;
+  --surface: #FFFDFB;
+  --surface-2: #F4EBE4;
+  --surface-sunken: #F1E6DE;
+  --border: #ECDFD5;
+  --border-strong: #E0CFC2;
+
+  --text: #3B3238;
+  --text-muted: #8C7E85;
+  --text-soft: #B6A7AE;
+  --on-primary: #FBEDEF;
+
+  --primary: #8C3A52;        /* vinho suave */
+  --primary-strong: #7A2E44;
+  --primary-weak: #F3E2E7;
+  --primary-tint: #FBF1F3;
+
+  --accent: #DFA7B1;         /* rosa pastel */
+  --accent-weak: #F7E8EC;
+
+  --success: #5B8A72;
+  --success-weak: #E8F0EA;
+  --danger: #B24A47;
+  --danger-weak: #F7E7E6;
+  --warning: #BE8A3C;
+
+  /* Tipografia */
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', 'Georgia', serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Escala de espaçamento (base 4px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* Raios */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* Sombras — muito suaves, quentes */
+  --shadow-sm: 0 1px 2px rgba(74, 44, 52, .05), 0 1px 3px rgba(74, 44, 52, .04);
+  --shadow-md: 0 6px 20px rgba(103, 55, 67, .08);
+  --shadow-lg: 0 18px 48px rgba(103, 55, 67, .16);
+  --shadow-primary: 0 10px 26px rgba(124, 46, 68, .28);
+
+  /* Movimento */
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-1: 140ms;
+  --dur-2: 220ms;
+  --dur-3: 320ms;
+
+  /* Layout */
+  --nav-height: 68px;
+  --header-height: 60px;
+  --content-max: 760px;
+  --sidebar-width: 256px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+}
