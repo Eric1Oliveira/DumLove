@@ -53,6 +53,9 @@ Isso cria tabelas, funções, RLS e o bucket de Storage `media` (privado).
 
 > **Já tinha rodado o schema antes?** Para adicionar as áreas novas (Planos, Datas e Lousa) **sem reexecutar tudo**, rode apenas **`supabase/migration_plans_board.sql`** no SQL Editor. A **Lousa em tempo real** usa Realtime **Broadcast** — não precisa ativar replicação nem configurar nada a mais.
 
+### 3.1 Correção de confiabilidade (projetos já existentes)
+Se o banco já estava configurado, rode também **`supabase/migration_reliability.sql`** no SQL Editor. Essa migração serializa resgates simultâneos de convite para impedir que duas pessoas ocupem a segunda vaga ao mesmo tempo.
+
 ### 4. Autenticação (recomendado)
 Em **Authentication → Providers → Email**: mantenha o e-mail/senha ativo.
 - Para testes rápidos, você pode **desativar "Confirm email"** (o app também lida com confirmação ativada).
