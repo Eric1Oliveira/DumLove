@@ -60,6 +60,16 @@ export async function removeFromOutbox(id) {
   emit();
 }
 
+export async function updateOutbox(id, patch) {
+  await tx('readwrite', (s) => {
+    const request = s.get(id);
+    request.onsuccess = () => {
+      if (request.result) s.put({ ...request.result, ...patch, id });
+    };
+  });
+  emit();
+}
+
 export async function countOutbox() {
   return tx('readonly', (s) => new Promise((resolve) => {
     const r = s.count();

@@ -1,7 +1,7 @@
 // Camada de dados — Supabase + cache offline + reenvio de alterações pendentes.
 import { sb } from './supabase.js';
 import { cacheGet, cacheSet } from './cache.js';
-import { addToOutbox, allOutbox, removeFromOutbox } from './outbox.js';
+import { addToOutbox, allOutbox, removeFromOutbox, updateOutbox } from './outbox.js';
 import { compressImage } from './media.js';
 
 const BUCKET = 'media';
@@ -366,9 +366,18 @@ export async function processOutbox() {
       await removeFromOutbox(it.id);
       done++;
     } catch (e) {
-      console.warn('[sync] falha ao reenviar item', e);
-      if (!navigator.onLine) break; // conexão caiu de novo: tenta depois
-      await removeFromOutbox(it.id); // erro definitivo: não trava a fila
+      console.warn('[sync] falha ao reenviar item; mantendo na fila', e);
+      try {
+        await updateOutbox(it.id, {
+          attempts: (it.attempts || 0) + 1,
+          lastAttemptAt: Date.now(),
+          lastError: String(e?.message || 'Falha ao sincronizar').slice(0, 500),
+        });
+      } catch (queueError) {
+        console.warn('[sync] não foi possível atualizar o estado do item', queueError);
+      }
+      if (!navigator.onLine) break;
+      // Mantém o item para nova tentativa futura, sem bloquear os próximos.
     }
   }
   return done;
